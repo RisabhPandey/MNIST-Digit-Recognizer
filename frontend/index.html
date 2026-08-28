@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST Digit Recognizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>MNIST Digit Recognizer</h1>
+        <p>Upload a handwritten digit (0-9) or draw one below</p>
+
+        <!-- Upload section -->
+        <div class="upload-section">
+            <input type="file" id="fileInput" accept="image/*">
+            <button onclick="predictFromFile()">Predict from Image</button>
+        </div>
+
+        <!-- Canvas for drawing -->
+        <div class="canvas-section">
+            <canvas id="canvas" width="280" height="280"></canvas>
+            <div class="canvas-buttons">
+                <button onclick="clearCanvas()">Clear</button>
+                <button onclick="predictFromCanvas()">Predict Drawing</button>
+            </div>
+        </div>
+
+        <!-- Result -->
+        <div id="result" class="result hidden">
+            <h2>Prediction: <span id="digit"></span></h2>
+            <p>Confidence: <span id="confidence"></span></p>
+            <div id="probs"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
